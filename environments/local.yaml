@@ -1,0 +1,37 @@
+# Local Development Environment (Minikube)
+
+# Service Flags
+redis:
+  enabled: true
+
+minio:
+  enabled: true
+
+postgres:
+  enabled: false  # Optional
+
+monitoring:
+  enabled: true
+
+argocd:
+  enabled: false  # Optional for local
+
+gitops:
+  enabled: false  # Helmfile owns application releases locally
+
+certManager:
+  enabled: false  # TLS ingress is disabled locally
+
+api:
+  enabled: true  # Phase 3
+
+frontend:
+  enabled: true  # Phase 3
+
+ingress:
+  enabled: false  # Minikube uses its own ingress addon
+
+# Global Settings
+global:
+  environment: local
+  domain: vision.local

@@ -1,0 +1,98 @@
+# ArgoCD Base Configuration
+# Continuous Delivery for Kubernetes
+
+global:
+  domain: argocd.local
+
+# Controller
+controller:
+  replicas: 1
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+
+# Server
+server:
+  replicas: 1
+  
+  extraArgs:
+    - --insecure
+  
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  
+  # Ingress configuration
+  ingress:
+    enabled: false
+    ingressClassName: nginx
+    annotations:
+      cert-manager.io/cluster-issuer: "letsencrypt-prod"
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+      nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+    hosts: []
+    paths:
+      - /argocd
+    pathType: Prefix
+    tls: []
+
+# Repo Server
+repoServer:
+  replicas: 1
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+# ApplicationSet Controller
+applicationSet:
+  enabled: true
+  replicas: 1
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+# Notifications Controller
+notifications:
+  enabled: false
+
+# Dex (OAuth)
+dex:
+  enabled: false
+
+# Redis
+redis:
+  enabled: true
+  resources:
+    limits:
+      cpu: 200m
+      memory: 128Mi
+    requests:
+      cpu: 100m
+      memory: 64Mi
+
+# Configs
+configs:
+  params:
+    server.insecure: "true"
+  
+  cm:
+    url: https://argocd.vision-ops.xyz
+    
+  secret:
+    createSecret: true

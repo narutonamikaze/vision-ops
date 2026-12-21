@@ -1,0 +1,39 @@
+# Production Environment (AWS EKS / Cloud Kubernetes)
+
+# Service Flags
+redis:
+  enabled: true
+
+minio:
+  enabled: true
+
+postgres:
+  enabled: false
+
+monitoring:
+  enabled: true
+
+argocd:
+  enabled: true
+
+gitops:
+  # The current ArgoCD Application manifests select values-dev.yaml. Keep
+  # Helmfile as the production application owner until prod manifests exist.
+  enabled: false
+
+certManager:
+  enabled: true
+
+api:
+  enabled: true
+
+frontend:
+  enabled: true
+
+ingress:
+  enabled: true
+
+# Global Settings
+global:
+  environment: prod
+  domain: vision.example.com

@@ -1,0 +1,11 @@
+# MinIO Local Environment Overrides
+
+existingSecret: "vision-minio-credentials"
+
+service:
+  type: NodePort
+  nodePort: 30900
+
+consoleService:
+  type: NodePort
+  nodePort: 30901
